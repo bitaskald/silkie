@@ -1,0 +1,406 @@
+#!/usr/bin/env python
+# License: GPL v3 Copyright: 2016, Kovid Goyal <kovid at kovidgoyal.net>
+
+import os
+import sys
+from collections.abc import Iterator
+from contextlib import suppress
+from typing import TYPE_CHECKING, Any, NamedTuple, Optional
+
+from .types import run_once
+
+if TYPE_CHECKING:
+    from .options.types import Options
+
+
+class Version(NamedTuple):
+    major: int
+    minor: int
+    patch: int
+
+
+# Keep the executable name for shell integration and programs that look for kitty.
+# Silkie uses its own configuration namespace.
+appname: str = 'kitty'
+app_display_name: str = 'Silkie'
+app_class: str = 'silkie'
+config_name: str = 'silkie'
+kitty_face = '🐔'
+version: Version = Version(0, 49, 2)
+str_version: str = '.'.join(map(str, version))
+_plat = sys.platform.lower()
+is_macos: bool = 'darwin' in _plat
+is_freebsd: bool = 'freebsd' in _plat
+is_windows: bool = _plat == 'win32'
+# The suffix of executables
+exe_suffix = '.exe' if is_windows else ''
+is_running_from_develop: bool = False
+RC_ENCRYPTION_PROTOCOL_VERSION = '1'
+website_base_url = 'https://sw.kovidgoyal.net/kitty/'
+default_pager_for_help = ('less', '-iRXF')
+kitty_run_data: dict[str, Any] = getattr(sys, 'kitty_run_data', {})
+launched_by_launch_services = kitty_run_data.get('launched_by_launch_services', False)
+is_quick_access_terminal_app = kitty_run_data.get('is_quick_access_terminal_app', False)
+unserialize_launch_flag = 'kitty-unserialize-data='
+_slangc: tuple[str, ...] = ()
+
+
+def slangc() -> tuple[str, ...]:
+    global _slangc
+    if not _slangc:
+        from kitty.fast_data_types import DEVELOP_ROOT, Shlex
+
+        if DEVELOP_ROOT:
+            _slangc = (os.path.join(DEVELOP_ROOT, 'bin', 'slangc'),)
+        else:
+            compiler = 'slangc'
+            if bundle_dir := kitty_run_data.get('bundle_exe_dir'):
+                bundled = os.path.join(bundle_dir, compiler)
+                if os.path.isfile(bundled):
+                    compiler = bundled
+            _slangc = tuple(Shlex(os.environ.get('SLANGC', compiler), False))
+    return _slangc
+
+
+if getattr(sys, 'frozen', False):
+    extensions_dir: str = kitty_run_data['extensions_dir']
+
+    def get_frozen_base() -> str:
+        global is_running_from_develop
+        try:
+            from bypy_importer import running_in_develop_mode  # type: ignore
+        except ImportError:
+            pass
+        else:
+            is_running_from_develop = running_in_develop_mode()
+
+        if is_running_from_develop:
+            q = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            try:
+                if os.path.isdir(q):
+                    return q
+            except OSError:
+                pass
+        ans = os.path.dirname(extensions_dir)
+        if is_macos:
+            ans = os.path.dirname(os.path.dirname(ans))
+        ans = os.path.join(ans, 'kitty')
+        return ans
+
+    kitty_base_dir = get_frozen_base()
+    if rpath := kitty_run_data.get('bundle_exe_dir'):
+        _slangc = (os.path.join(rpath, 'slangc' + exe_suffix),)
+    del get_frozen_base, rpath
+else:
+    kitty_base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    extensions_dir = os.path.join(kitty_base_dir, 'kitty')
+
+
+@run_once
+def kitty_exe() -> str:
+    rpath = kitty_run_data.get('bundle_exe_dir')
+    if not rpath:
+        items = os.environ.get('PATH', '').split(os.pathsep) + [os.path.join(kitty_base_dir, 'kitty', 'launcher')]
+        seen: set[str] = set()
+        for candidate in filter(None, items):
+            if candidate not in seen:
+                seen.add(candidate)
+                if os.access(os.path.join(candidate, 'kitty' + exe_suffix), os.X_OK):
+                    rpath = candidate
+                    break
+        else:
+            raise RuntimeError('kitty binary not found')
+    return os.path.join(rpath, 'kitty' + exe_suffix)
+
+
+@run_once
+def kitten_exe() -> str:
+    return os.path.join(os.path.dirname(kitty_exe()), 'kitten' + exe_suffix)
+
+
+def _get_config_dir() -> str:
+    cdir = kitty_run_data.get('config_dir', '')
+    if cdir:
+        return str(cdir)
+    import atexit
+    import tempfile
+
+    ans = tempfile.mkdtemp(prefix='silkie-conf-')
+
+    def cleanup() -> None:
+        import shutil
+
+        with suppress(Exception):
+            shutil.rmtree(ans)
+
+    atexit.register(cleanup)
+    return ans
+
+
+config_dir = _get_config_dir()
+del _get_config_dir
+defconf = os.path.join(config_dir, f'{config_name}.conf')
+settings_conf = os.path.join(config_dir, 'settings.conf')
+# When True, auxiliary files in config_dir that Silkie loads implicitly, such as
+# the automatic color theme files, settings.conf, the profiles, open-actions.conf,
+# etc. are ignored. Set when Silkie is run with --config=NONE.
+_ignore_config_dir_files = False
+
+
+def set_ignore_config_dir_files(val: bool) -> None:
+    global _ignore_config_dir_files
+    _ignore_config_dir_files = val
+
+
+def config_dir_files_ignored() -> bool:
+    return _ignore_config_dir_files
+
+
+def silkie_env(name: str) -> str | None:
+    '''The value of the environment variable SILKIE_<name>, falling back to KITTY_<name>, or None when neither is set.
+
+    SILKIE_<name> is the documented name. KITTY_<name> is still read for compatibility with existing scripts written
+    for kitty or for older versions of Silkie. SILKIE_<name> wins whenever it is set, even to an empty value, so that
+    it can override a KITTY_<name> inherited from the environment.
+    '''
+    ans = os.environ.get(f'SILKIE_{name}')
+    return os.environ.get(f'KITTY_{name}') if ans is None else ans
+
+
+@run_once
+def cache_dir() -> str:
+    if (edir := silkie_env('CACHE_DIRECTORY')) is not None:
+        candidate = os.path.abspath(edir)
+    elif is_macos:
+        candidate = os.path.join(os.path.expanduser('~/Library/Caches'), appname)
+    elif is_windows:
+        candidate = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~/AppData/Local'), app_class, 'cache')
+    else:
+        candidate = os.environ.get('XDG_CACHE_HOME', '~/.cache')
+        candidate = os.path.join(os.path.expanduser(candidate), appname)
+    os.makedirs(candidate, exist_ok=True)
+    return candidate
+
+
+@run_once
+def runtime_dir() -> str:
+    if (rdir := silkie_env('RUNTIME_DIRECTORY')) is not None:
+        candidate = os.path.abspath(rdir)
+    elif is_macos:
+        from .fast_data_types import user_cache_dir
+
+        candidate = user_cache_dir()
+    elif is_windows:
+        # A per-user folder that only the user can read, as the profile folders are
+        candidate = os.path.join(os.environ.get('LOCALAPPDATA') or os.path.expanduser('~/AppData/Local'), app_class, 'run')
+    elif 'XDG_RUNTIME_DIR' in os.environ:
+        candidate = os.path.abspath(os.environ['XDG_RUNTIME_DIR'])
+    else:
+        candidate = f'/run/user/{os.geteuid()}'
+        if not os.path.isdir(candidate) or not os.access(candidate, os.X_OK | os.W_OK | os.R_OK):
+            candidate = os.path.join(cache_dir(), 'run')
+    os.makedirs(candidate, exist_ok=True)
+    if is_windows:
+        return candidate  # access is controlled by the folder's inherited ACL, not its mode
+    import stat
+
+    if stat.S_IMODE(os.stat(candidate).st_mode) != 0o700:
+        os.chmod(candidate, 0o700)
+    return candidate
+
+
+def wakeup_io_loop() -> None:
+    from .fast_data_types import get_boss
+
+    b = get_boss()
+    if b is not None:
+        b.child_monitor.wakeup()
+
+
+terminfo_dir = os.path.join(kitty_base_dir, 'terminfo')
+logo_png_file = os.path.join(kitty_base_dir, 'logo', 'kitty.png')
+beam_cursor_data_file = os.path.join(kitty_base_dir, 'logo', 'beam-cursor.png')
+shell_integration_dir = os.path.join(kitty_base_dir, 'shell-integration')
+fonts_dir = os.path.join(kitty_base_dir, 'fonts')
+shaders_dir = os.path.join(kitty_base_dir, 'shaders')
+
+
+def _windows_shell() -> str:
+    # PowerShell 7 if installed, else Windows PowerShell, else the command processor
+    import shutil
+
+    for name in ('pwsh.exe', 'powershell.exe'):
+        if q := shutil.which(name):
+            return q
+    return os.environ.get('COMSPEC') or 'cmd.exe'
+
+
+if is_windows:
+    shell_path = os.environ.get('SHELL') or _windows_shell()
+else:
+    import pwd
+
+    try:
+        shell_path = os.environ.get('SHELL') or pwd.getpwuid(os.geteuid()).pw_shell or '/bin/sh'
+    except KeyError:
+        with suppress(Exception):
+            print('Failed to read login shell via getpwuid() for current user, falling back to /bin/sh', file=sys.stderr)
+        shell_path = '/bin/sh'
+# Keep this short as it is limited to 103 bytes on macOS
+# https://github.com/ansible/ansible/issues/11536#issuecomment-153030743
+ssh_control_master_template = 'kssh-{kitty_pid}-{ssh_placeholder}'
+
+# See https://specifications.freedesktop.org/icon-naming-spec/latest/ar01s04.html
+# Update the spec in docs/desktop-notifications.rst if you change this.
+standard_icon_names = {
+    'error': ('dialog-error', '☠'),
+    'warning': ('dialog-warning', '⚠'),
+    'warn': ('dialog-warning', '⚠'),
+    'info': ('dialog-information', 'ℹ'),
+    'question': ('dialog-question', '❔'),
+    'help': ('system-help', '📖'),
+    'file-manager': ('system-file-manager', '🗄'),
+    'system-monitor': ('utilities-system-monitor', '🎛'),
+    'text-editor': ('utilities-text-editor', '📄'),
+}
+
+# See https://github.com/TUNER88/iOSSystemSoundsLibrary for Apple's system
+# sound ids not all of which are available on macOS.
+standard_sound_names = {
+    'error': ('dialog-error', 1),
+    'info': ('dialog-information', 2),
+    'warning': ('dialog-warning', 3),
+    'warn': ('dialog-warning', 3),
+    'question': ('dialog-question', 4),
+}
+
+
+def glfw_path(module: str) -> str:
+    prefix = 'kitty.' if getattr(sys, 'frozen', False) else ''
+    return os.path.join(extensions_dir, f'{prefix}glfw-{module}' + ('.dll' if is_windows else '.so'))
+
+
+def native_ui_module_path() -> str:
+    prefix = 'kitty.' if getattr(sys, 'frozen', False) else ''
+    return os.path.join(extensions_dir, f'{prefix}gtk_ui.so')
+
+
+def detect_if_wayland_ok() -> bool:
+    if not os.environ.get('WAYLAND_DISPLAY') and not os.environ.get('WAYLAND_SOCKET'):
+        return False
+    if silkie_env('DISABLE_WAYLAND'):
+        return False
+    wayland = glfw_path('wayland')
+    if not os.path.exists(wayland):
+        return False
+    import ctypes
+
+    with suppress(Exception):
+        setattr(detect_if_wayland_ok, 'keep_module_loaded', ctypes.CDLL(wayland))
+        return True
+    return False
+
+
+def is_wayland(opts: Optional['Options'] = None) -> bool:
+    if is_macos or is_windows:
+        return False
+    if opts is None:
+        return bool(getattr(is_wayland, 'ans'))
+    if opts.linux_display_server == 'auto':
+        ans = detect_if_wayland_ok()
+    else:
+        ans = opts.linux_display_server == 'wayland'
+    setattr(is_wayland, 'ans', ans)
+    return ans
+
+
+supports_primary_selection = not is_macos and not is_windows
+
+
+def running_in_kitty(set_val: bool | None = None) -> bool:
+    if set_val is not None:
+        setattr(running_in_kitty, 'ans', set_val)
+    return bool(getattr(running_in_kitty, 'ans', False))
+
+
+def list_kitty_resources(package: str = 'kitty') -> Iterator[str]:
+    from importlib.resources import files
+
+    return (path.name for path in files(package).iterdir())
+
+
+def read_kitty_resource(name: str, package_name: str = 'kitty') -> bytes:
+    from importlib.resources import files
+
+    return (files(package_name) / name).read_bytes()
+
+
+def website_url(doc_name: str = '', website: str = website_base_url) -> str:
+    if doc_name:
+        base, _, frag = doc_name.partition('#')
+        base = base.rstrip('/')
+        if base:
+            base += '/'
+        doc_name = base + (f'#{frag}' if frag else '')
+    return website + doc_name.lstrip('/')
+
+
+handled_signals: set[int] = set()
+
+
+def clear_handled_signals(*a: Any) -> None:
+    if not handled_signals:
+        return
+    import signal
+
+    if hasattr(signal, 'pthread_sigmask'):
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, handled_signals)
+    for s in handled_signals:
+        signal.signal(s, signal.SIG_DFL)
+
+
+# For the preexec_fn of subprocess, which Windows does not support
+child_preexec_fn = None if is_windows else clear_handled_signals
+
+
+@run_once
+def local_docs() -> str:
+    d = os.path.dirname
+    base = d(d(kitty_exe()))
+    from_source = kitty_run_data.get('from_source')
+    if is_macos and from_source and '/kitty.app/Contents/' in kitty_exe():
+        base = d(d(d(base)))
+    subdir = os.path.join('doc', 'kitty', 'html')
+    linux_ans = os.path.join(base, 'share', subdir)
+    if getattr(sys, 'frozen', False):
+        if is_macos:
+            return os.path.join(d(d(d(extensions_dir))), subdir)
+        return linux_ans
+    if os.path.isdir(linux_ans):
+        return linux_ans
+    if from_source:
+        sq = os.path.join(d(base), 'html')
+        if os.path.isdir(sq):
+            return sq
+    for candidate in ('/usr', '/usr/local', '/opt/homebrew'):
+        q = os.path.join(candidate, 'share', subdir)
+        if os.path.isdir(q):
+            return q
+    return ''
+
+
+@run_once
+def wrapped_kitten_names() -> frozenset[str]:
+    import kitty.fast_data_types as f
+
+    return frozenset(f.wrapped_kitten_names())
+
+
+_supports_window_occlusion = False
+
+
+def supports_window_occlusion(set: bool | None = None) -> bool:
+    global _supports_window_occlusion
+    if set is not None:
+        _supports_window_occlusion = set
+    return _supports_window_occlusion

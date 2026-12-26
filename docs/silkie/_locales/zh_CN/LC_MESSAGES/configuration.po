@@ -1,0 +1,533 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 Bitaskáld. Silkie is a fork of kitty, Copyright © 2016-2026 Kovid Goyal and
+# contributors
+# This file is distributed under the same license as the Silkie package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Silkie \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 02:31-0400\n"
+"PO-Revision-Date: 2026-10-29 06:40+0000\n"
+"Last-Translator: Silkie contributors\n"
+"Language: zh_CN\n"
+"Language-Team: Simplified Chinese\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: docs/silkie/configuration.rst:2
+msgid "Silkie configuration"
+msgstr "Silkie 配置"
+
+#: docs/silkie/configuration.rst:4
+msgid ""
+"These options configure Silkie's extensions in ``kitty.conf``. For the file location, syntax, and"
+" inherited settings, see `kitty's configuration reference "
+"<https://sw.kovidgoyal.net/kitty/conf/>`_."
+msgstr ""
+"这些选项用于在 ``kitty.conf`` 中配置 Silkie 的扩展。文件位置、语法和继承的设置见 `kitty 配置参考 "
+"<https://sw.kovidgoyal.net/kitty/conf/>`_。"
+
+#: docs/silkie/configuration.rst:8
+msgid "The option defaults and descriptions below come from Silkie's configuration definitions."
+msgstr "下面的默认值和说明来自 Silkie 的配置定义。"
+
+#: docs/silkie/configuration.rst:12
+msgid "E-paper and color switching"
+msgstr "电子纸与配色切换"
+
+msgid ""
+"Programs can read the desktop preference from the ``appearance`` field of the "
+":doc:`display-protocol`. A change asks programs to redraw, even when the terminal has an explicit theme."
+msgstr ""
+"程序可以通过 :doc:`display-protocol` 的 ``appearance`` 字段读取桌面外观偏好。桌面外观变化时，"
+"Silkie 会通知程序重绘，即使终端使用固定主题。"
+
+#: docs/silkie/configuration.rst:14
+msgid ""
+"For an external e-paper monitor, including a BOOX monitor that the operating system treats as an "
+"ordinary display, add this to ``kitty.conf``::"
+msgstr "对于外接电子纸显示器，包括被操作系统识别为普通显示器的 BOOX 显示器，请在 ``kitty.conf`` 中添加：::"
+
+#: docs/silkie/configuration.rst:19
+msgid ""
+"Silkie uses black text on white and reports ``kind=eink`` to applications through the :doc"
+":`display-protocol`. Applications can use that information to avoid animation, smooth scrolling "
+"and frequent redraws. Software must support the protocol to use it."
+msgstr ""
+"Silkie 使用白底黑字，并通过 :doc:`display-protocol` 向应用报告 "
+"``kind=eink``。应用可利用这一信息避免动画、平滑滚动和频繁重绘。软件需要支持该协议才能使用此信息。"
+
+#: docs/silkie/configuration.rst:24
+msgid ""
+"Press ``ctrl+shift+f12`` to switch between black on white and white on black. The display is "
+"still reported as e-paper in either scheme. Press ``ctrl+shift+alt+f12`` to toggle e-paper mode. "
+"These shortcuts use ``kitty_mod`` (by default ``ctrl+shift``) and affect all Silkie windows. The "
+"actions are also available from the command palette. To choose your own shortcuts::"
+msgstr ""
+"按 ``ctrl+shift+f12`` 在白底黑字和黑底白字之间切换。两种配色下，显示器都仍报告为电子纸。按 ``ctrl+shift+alt+f12`` 切换电子纸模式。这些快捷键使用 "
+"``kitty_mod``（默认 ``ctrl+shift``），并影响全部 Silkie 窗口。命令面板中也可执行这些操作。自定义快捷键：::"
+
+#: docs/silkie/configuration.rst:33
+msgid ""
+"Use ``color_scheme light`` or ``color_scheme dark`` for a persistent color choice on any display."
+" ``set_color_scheme auto`` returns to configured colors and automatic themes, or to black on "
+"white while e-paper mode is enabled. Explicit light and dark choices take precedence over "
+"automatic themes and OS appearance changes. Reloading the configuration restores the saved "
+"choices."
+msgstr ""
+"在任意显示器上使用 ``color_scheme light`` 或 ``color_scheme dark`` 可固定配色。``set_color_scheme auto`` "
+"恢复配置颜色和自动主题；若启用电子纸模式，则恢复白底黑字。明确指定的浅色和深色优先于自动主题及操作系统外观变化。重新加载配置会恢复已保存的选择。"
+
+#: docs/silkie/configuration.rst:39
+msgid ""
+"E-paper mode declares the display kind without assuming its color depth or refresh timing. For a "
+"panel known to have sixteen levels of gray, also set::"
+msgstr "电子纸模式声明显示器类型，但不假定其色深或刷新时序。如果已知面板有十六级灰度，还可设置：::"
+
+#: docs/silkie/configuration.rst:44
+msgid ""
+"Leave that line out for a color e-paper monitor, or declare its actual capabilities. "
+"``display_info kind=eink`` remains available as a reporting-only override that leaves the color "
+"scheme unchanged. These declarations apply to all windows in the Silkie process, so toggle the "
+"mode when moving between an ordinary monitor and an e-paper monitor."
+msgstr ""
+"彩色电子纸显示器可省略这一行，或声明其实际能力。仍可使用 ``display_info kind=eink`` 仅覆盖报告信息，而不改变配色。这些声明应用于 Silkie "
+"进程的全部窗口，因此在普通显示器和电子纸显示器之间移动时，应切换相应模式。"
+
+#: docs/silkie/configuration.rst:51
+msgid "Fonts and CJK text"
+msgstr "字体与中日韩文本"
+
+#: docs/silkie/configuration.rst:53
+msgid ""
+"Silkie's default ``font_family`` is ``Iosevka``. Install Iosevka and, for the serif role, Iosevka"
+" Slab. See :doc:`font-protocol` for protocol selection, font installation links and CJK behavior."
+" Font files are not bundled."
+msgstr ""
+"Silkie 默认的 ``font_family`` 是 ``Iosevka``。请安装 Iosevka，以及衬线字体角色所需的 Iosevka "
+"Slab。协议选择、字体下载链接和中日韩文本行为见 :doc:`font-protocol`。应用不附带字体文件。"
+
+#: docs/silkie/configuration.rst:57
+msgid "``font_role``"
+msgstr "``font_role``"
+
+#: docs/silkie/configuration.rst:58
+msgid ""
+"Repeatable role-to-font mappings, using kitty's font specification syntax. The defaults are "
+"``sans Iosevka`` and ``serif Iosevka Slab``. ``default`` is reserved for ``font_family``. "
+"Configured roles can carry features and variable-axis settings, and there is no fixed role count."
+msgstr ""
+"可重复指定的角色到字体映射，使用 kitty 的字体描述语法。默认为 ``sans Iosevka`` 和 ``serif Iosevka Slab``。``default`` 保留给 "
+"``font_family``。配置的角色可包含字体特性和可变轴设置；角色数量没有固定限制。"
+
+#: docs/silkie/configuration.rst:63
+msgid "``cjk_font``"
+msgstr "``cjk_font``"
+
+#: docs/silkie/configuration.rst:64
+msgid ""
+"Default: ``auto``. Prefer regional Sarasa Term, Noto Sans CJK or Noto Sans Mono CJK, then "
+"regional system fonts and platform glyph fallback. An explicit font specification overrides that "
+"preference."
+msgstr ""
+"默认：``auto``。优先使用对应地区的 Sarasa Term、Noto Sans CJK 或 Noto Sans Mono "
+"CJK，再使用地区系统字体和平台字形回退。明确指定字体可覆盖这一偏好。"
+
+#: docs/silkie/configuration.rst:68
+msgid "``cjk_font_locale``"
+msgstr "``cjk_font_locale``"
+
+#: docs/silkie/configuration.rst:69
+msgid ""
+"Default: ``auto``. Choose ``jp``, ``kr``, ``sc``, ``tc`` or ``hk`` for regional CJK glyph forms. "
+"Automatic selection follows the process locale, defaulting to ``sc`` when unspecified."
+msgstr "默认：``auto``。选择 ``jp``、``kr``、``sc``、``tc`` 或 ``hk``，以使用相应地区的中日韩字形。自动选择遵循进程的区域设置；未指定时默认为 ``sc``。"
+
+#: docs/silkie/configuration.rst:74
+msgid "Input limits"
+msgstr "输入限制"
+
+#: docs/silkie/configuration.rst:76
+msgid ""
+"These limits apply to data a program writes to the terminal. Each one is a maximum. ``0``, the "
+"default, means there is no limit. Set one only to contain a program that tries to exhaust memory "
+"or time. Goblin View uses ``csi-limit`` and ``escape-limit``. Goblin Skiff uses ``--csi-limit``, "
+"``--escape-limit`` and ``--vector-depth-limit``. The dash, raster and curve limits apply when "
+"Silkie rasterizes a vector image."
+msgstr ""
+"这些限制适用于程序写入终端的数据，每项都表示最大值。默认值 ``0`` 表示不限制。仅当需要约束试图耗尽内存或时间的程序时才应设置。Goblin View 使用 ``csi-limit`` 和 "
+"``escape-limit``；Goblin Skiff 使用 ``--csi-limit``、``--escape-limit`` 和 ``--vector-depth-"
+"limit``。虚线、光栅和曲线限制适用于 Silkie 栅格化矢量图像时。"
+
+#: docs/silkie/configuration.rst:83
+msgid "``csi_limit``"
+msgstr "``csi_limit``"
+
+#: docs/silkie/configuration.rst:84
+msgid ""
+"The maximum number of bytes in one CSI sequence, everything after ``ESC [`` up to and including "
+"its final byte. A longer sequence is ignored. ``0`` means a CSI may be of any length. Cursor "
+"motion and editing that name a count are still clamped to the screen."
+msgstr "单条 CSI 序列的最大字节数，即 ``ESC [`` 之后直到并包括最终字节的全部内容。更长的序列会被忽略。``0`` 表示 CSI 长度不限。带数量参数的光标移动和编辑操作仍限制在屏幕范围内。"
+
+#: docs/silkie/configuration.rst:89
+msgid "``escape_limit``"
+msgstr "``escape_limit``"
+
+#: docs/silkie/configuration.rst:90
+msgid ""
+"The maximum number of bytes in one OSC, APC, DCS, PM or SOS sequence, not counting its introducer"
+" and terminator. A longer sequence is discarded. ``0`` means these sequences may be of any "
+"length. Clipboard writes are still bounded by ``clipboard_max_size``."
+msgstr ""
+"单条 OSC、APC、DCS、PM 或 SOS 序列的最大字节数，不计引入符和终止符。更长的序列会被丢弃。``0`` 表示这些序列长度不限。剪贴板写入仍受 "
+"``clipboard_max_size`` 限制。"
+
+#: docs/silkie/configuration.rst:95
+msgid "``vector_depth_limit``"
+msgstr "``vector_depth_limit``"
+
+#: docs/silkie/configuration.rst:96
+msgid ""
+"The maximum number of groups a vector element may be nested inside. Deeper elements are not "
+"drawn. ``0`` means any depth. A cycle in the parent chain is rejected either way."
+msgstr "矢量元素可嵌套的最大分组层数。更深的元素不绘制。``0`` 表示深度不限。无论如何设置，父级链中的循环都会被拒绝。"
+
+#: docs/silkie/configuration.rst:100
+msgid "``vector_dash_limit``"
+msgstr "``vector_dash_limit``"
+
+#: docs/silkie/configuration.rst:101
+msgid ""
+"The maximum number of dash boundaries stroked for one path. A path that would need more is drawn "
+"solid. ``0`` means every dash is stroked."
+msgstr "单条路径描边的最大虚线边界数。若路径需要更多边界，则绘制为实线。``0`` 表示绘制全部虚线。"
+
+#: docs/silkie/configuration.rst:104
+msgid "``vector_raster_limit``"
+msgstr "``vector_raster_limit``"
+
+#: docs/silkie/configuration.rst:105
+msgid ""
+"The maximum number of pixels in the raster of one vector image. A larger requested size is scaled"
+" down to fit. ``0`` means the image is rasterized at the size it is shown."
+msgstr "单个矢量图像光栅的最大像素数。请求的尺寸过大时按比例缩小。``0`` 表示按实际显示尺寸栅格化。"
+
+#: docs/silkie/configuration.rst:109
+msgid "``vector_curve_limit``"
+msgstr "``vector_curve_limit``"
+
+#: docs/silkie/configuration.rst:110
+msgid ""
+"The maximum number of line segments used to flatten one curve or circle. ``0`` means as many "
+"segments as the flattening error asks for."
+msgstr "将一条曲线或一个圆展平时使用的最大线段数。``0`` 表示按展平误差需要生成线段。"
+
+#: docs/silkie/configuration.rst:116
+msgid "Default: ``detect``."
+msgstr "默认：``detect``。"
+
+#: docs/silkie/configuration.rst:118
+msgid ""
+"Allow colors brighter than SDR white on HDR displays. Normal (SDR) content is rendered exactly as"
+" it is with this option off, HDR only adds extra brightness requested by programs via the :doc"
+":`/hdr-protocol`, by :opt:`cursor_brightness` and by HDR images. The default, :code:`detect`, "
+"keeps HDR enabled on displays where it is available without switching display modes: EDR-capable "
+"displays on macOS, including built-in MacBook displays, and displays already offering HDR "
+"headroom on Wayland. This follows the display as the window moves between screens. :code:`no` "
+"disables HDR. :code:`auto` enables the extended range only while something brighter than SDR "
+"white is on screen; :code:`always` keeps it enabled regardless of display detection. Silkie does "
+"not switch a display into HDR mode; an external display that requires this must be enabled in the"
+" system's display settings. Restart Silkie after changing this option. Supported on macOS, and on"
+" Wayland where the compositor implements color management and the graphics driver has floating "
+"point window surfaces, see :doc:`/hdr-protocol`."
+msgstr ""
+"允许 HDR 显示器显示高于 SDR 白色的亮度。普通 SDR 内容与关闭此选项时完全相同；HDR 仅为程序通过 :doc:`/hdr-"
+"protocol`、:opt:`cursor_brightness` 和 HDR 图像请求的内容增加亮度。默认值 :code:`detect` 会在无需切换显示模式、且具备相应能力的显示器上启用"
+" HDR：包括 macOS 上支持 EDR 的显示器（含 MacBook 内置显示器），以及 Wayland 上已经提供 HDR "
+"亮度余量的显示器。窗口移到其他屏幕时会跟随显示器变化。:code:`no` 禁用 HDR；:code:`auto` 仅在屏幕上存在亮于 SDR "
+"白色的内容时启用扩展范围；:code:`always` 则不论检测结果都保持启用。Silkie 不会将显示器切换为 HDR "
+"模式；需要这样做的外接显示器必须在系统显示设置中启用。修改此选项后请重启 Silkie。支持 macOS；Wayland 还需要合成器实现色彩管理，并由图形驱动提供浮点窗口表面，详见 :doc"
+":`/hdr-protocol`。"
+
+#: docs/silkie/configuration.rst:136
+msgid "Default: ``4.0``."
+msgstr "默认：``4.0``。"
+
+#: docs/silkie/configuration.rst:138
+msgid ""
+"The maximum brightness, as a multiple of SDR white, that Silkie will use for HDR content. The "
+"display may offer more headroom than this, particularly at low brightness settings, but very "
+"bright text is unpleasant to look at. Requests for more brightness are clamped to this value. The"
+" display's own limit always applies."
+msgstr ""
+"Silkie 用于 HDR 内容的最大亮度，以 SDR "
+"白色的倍数表示。显示器可能提供更大的亮度余量，尤其在较低亮度设置下，但过亮的文本不适合阅读。超出此值的请求会被钳制。显示器自身的限制始终适用。"
+
+#: docs/silkie/configuration.rst:145
+msgid "Default: ``1.0``."
+msgstr "默认：``1.0``。"
+
+#: docs/silkie/configuration.rst:147
+msgid ""
+"The brightness of the block cursor as a multiple of SDR white, so :code:`2.0` makes it twice as "
+"bright as normal white text. Values above one only take effect on an HDR display with :opt:`hdr` "
+"enabled, otherwise the cursor is rendered as usual. See :doc:`/hdr-protocol`."
+msgstr ""
+"块状光标的亮度，以 SDR 白色的倍数表示，例如 :code:`2.0` 表示普通白色文本亮度的两倍。大于一的值仅在 HDR 显示器且启用 :opt:`hdr` "
+"时生效，否则按普通方式绘制光标。参阅 :doc:`/hdr-protocol`。"
+
+#: docs/silkie/configuration.rst:154
+msgid "Default: ``srgb``."
+msgstr "默认：``srgb``。"
+
+#: docs/silkie/configuration.rst:156
+msgid ""
+"The colorspace OS windows are drawn in on Wayland. With the default of :code:`srgb` a window is "
+"what it always was. With :code:`displayp3` or :code:`rec2020` the compositor is told the window "
+"is in that wider gamut, and colors and images that a program tags with a wide gamut, see :doc"
+":`wide-gamut-protocol`, are shown in it rather than being clipped to sRGB. :code:`auto` picks the"
+" widest of the three that the display the window is on can show in full. Everything that is not "
+"tagged with a gamut is sRGB and keeps its appearance, unlike with :opt:`macos_colorspace`. This "
+"needs a compositor that implements color management, on any other the window stays sRGB. A wide "
+"window is drawn with one extra pass over its pixels."
+msgstr ""
+"Wayland 上操作系统窗口所用的色彩空间。默认 :code:`srgb` 保持原有行为。:code:`displayp3` 或 :code:`rec2020` "
+"会告知合成器窗口属于相应广色域；程序标注了广色域的颜色和图像会在该色域显示，而非裁剪到 sRGB，详见 :doc:`wide-gamut-protocol`。:code:`auto` "
+"在三者中选择窗口所在显示器能够完整显示的最宽色域。所有未标注色域的内容均按 sRGB 处理并保持原貌，这与 :opt:`macos_colorspace` "
+"不同。需要合成器支持色彩管理；否则窗口保持 sRGB。广色域窗口会额外对像素执行一次处理。"
+
+#: docs/silkie/configuration.rst:169 docs/silkie/configuration.rst:222
+msgid "Default: ``no``."
+msgstr "默认：``no``。"
+
+#: docs/silkie/configuration.rst:171
+msgid ""
+"Declare an e-paper display even when the operating system identifies it as an ordinary monitor, "
+"for example an external BOOX monitor. Silkie reports :code:`kind=eink` through the :doc:`display "
+"protocol </display-protocol>` and uses black text on white when :opt:`color_scheme` is "
+":code:`auto`. An explicit :code:`color_scheme dark` also works on e-paper."
+msgstr ""
+"即使操作系统将显示器识别为普通显示器，也声明它为电子纸，例如外接 BOOX 显示器。Silkie 通过 :doc:`显示协议 </display-protocol>` 报告 "
+":code:`kind=eink`，并在 :opt:`color_scheme` 为 :code:`auto` 时使用白底黑字。明确设置 :code:`color_scheme dark` "
+"在电子纸上也有效。"
+
+#: docs/silkie/configuration.rst:177
+msgid ""
+"This setting applies to all Silkie windows. Switch at runtime with :code:`set_eink_mode yes`, "
+":code:`no` or :code:`toggle`; the default shortcut is :code:`ctrl+shift+alt+f12`. Display "
+"subscribers receive the change. Reloading the configuration restores the configured setting."
+msgstr ""
+"此设置适用于全部 Silkie 窗口。运行时可用 :code:`set_eink_mode yes`、:code:`no` 或 :code:`toggle` 切换，默认快捷键为 "
+":code:`ctrl+shift+alt+f12`。显示信息订阅者会收到变化通知。重新加载配置会恢复配置中的设置。"
+
+#: docs/silkie/configuration.rst:182
+msgid ""
+"Color capability and refresh timing are not inferred from e-paper mode. Use :opt:`display_info` "
+"to declare them if needed, for example :code:`display_info color=gray bits=4` for a sixteen-level"
+" grayscale panel. E-paper mode takes precedence over :code:`display_info kind=...`."
+msgstr ""
+"电子纸模式不会推断色彩能力和刷新时序。如有需要，使用 :opt:`display_info` 声明，例如十六级灰度面板可设置 :code:`display_info color=gray "
+"bits=4`。电子纸模式优先于 :code:`display_info kind=...`。"
+
+#: docs/silkie/configuration.rst:189
+msgid "Default: ``auto``."
+msgstr "默认：``auto``。"
+
+#: docs/silkie/configuration.rst:191
+msgid ""
+"Use :code:`light` for black text on white or :code:`dark` for white text on black. These built-in"
+" high contrast schemes also set cursor, selection and tab colors. :code:`auto` uses your "
+"configured colors and automatic theme files, except that :opt:`eink_mode` selects the light "
+"scheme."
+msgstr ""
+"用 :code:`light` 选择白底黑字，:code:`dark` 选择黑底白字。这些内置高对比度配色也会设置光标、选区和标签栏颜色。:code:`auto` "
+"使用配置的颜色和自动主题文件，但 :opt:`eink_mode` 启用时会选择浅色配色。"
+
+#: docs/silkie/configuration.rst:196
+msgid ""
+"Switch at runtime with :code:`set_color_scheme light`, :code:`dark`, :code:`auto` or "
+":code:`toggle`. The default shortcut is :code:`ctrl+shift+f12`. Changes apply to all windows, "
+"including new windows, until the configuration is reloaded. Applications that subscribe to "
+"kitty's color preference notifications are notified."
+msgstr ""
+"运行时可用 :code:`set_color_scheme light`、:code:`dark`、:code:`auto` 或 :code:`toggle` 切换。默认快捷键为 "
+":code:`ctrl+shift+f12`。变化适用于全部窗口，包括新窗口，直至重新加载配置。订阅 kitty 色彩偏好通知的应用会收到通知。"
+
+#: docs/silkie/configuration.rst:204
+msgid "Default: empty (no overrides)."
+msgstr "默认：空（不覆盖）。"
+
+#: docs/silkie/configuration.rst:206
+msgid ""
+"Properties of the display that the operating system cannot report, used to answer programs that "
+"ask with the :doc:`display protocol </display-protocol>`. A space separated list of "
+":code:`key=value` pairs that override what Silkie detects, for example on an e-ink display::"
+msgstr ""
+"用于补充操作系统无法报告的显示属性，回答通过 :doc:`显示协议 </display-protocol>` 发起查询的程序。以空格分隔的 :code:`key=value` 键值对会覆盖 "
+"Silkie 的检测结果，例如电子墨水显示器：::"
+
+#: docs/silkie/configuration.rst:213
+msgid ""
+"The keys are :code:`kind` (:code:`lcd`, :code:`oled`, :code:`eink` or :code:`unknown`), "
+":code:`color` (:code:`rgb`, :code:`gray` or :code:`mono`), :code:`bits` (bits per color channel),"
+" :code:`gamut` (:code:`srgb`, :code:`p3`, :code:`rec2020` or :code:`unknown`), :code:`headroom`, "
+":code:`scale`, :code:`period` (refresh period in microseconds) and :code:`ppi`."
+msgstr ""
+"可用的键为 :code:`kind`（:code:`lcd`、:code:`oled`、:code:`eink` 或 "
+":code:`unknown`）、:code:`color`（:code:`rgb`、:code:`gray` 或 "
+":code:`mono`）、:code:`bits`（每个颜色通道的位数）、:code:`gamut`（:code:`srgb`、:code:`p3`、:code:`rec2020` 或 "
+":code:`unknown`）、:code:`headroom`、:code:`scale`、:code:`period`（刷新周期，单位微秒）和 :code:`ppi`。"
+
+#: docs/silkie/configuration.rst:224
+msgid ""
+"Whether a program may be told the hardware identifiers of pens and tablets with the :doc"
+":`/tablet-protocol`: the serial number of a pen, the identifier of its type, and the vendor and "
+"product ids of a tablet. A serial number tells whose pen it is, and the program asking may be "
+"running on another machine, so by default a program that asks for them with bit :code:`8` of the "
+"mode is refused: the bit reads back as off and no identifier is sent. Everything else about a "
+"pen, a tablet or a pad is reported as before."
+msgstr ""
+"是否允许通过 :doc:`/tablet-protocol` 告知程序笔和数位板的硬件标识：笔的序列号、类型标识，以及数位板的厂商和产品 "
+"ID。序列号可识别笔的所有者，而查询程序可能运行在另一台机器上，因此默认拒绝通过模式位 :code:`8` 请求这些信息：读回的该位为关闭，且不发送标识。笔、数位板和控制板的其他信息仍照常报告。"
+
+#: docs/silkie/configuration.rst:234
+msgid "Default: ``yes``."
+msgstr "默认：``yes``。"
+
+#: docs/silkie/configuration.rst:236
+msgid ""
+"Allow programs to play haptic feedback on the trackpad, see :doc:`/haptic-protocol`. Only "
+"available on macOS."
+msgstr "允许程序在触控板上播放触觉反馈，参阅 :doc:`/haptic-protocol`。仅适用于 macOS。"
+
+
+#: configuration.rst:102
+msgid "``kitten @ ls`` shows what Silkie knows of the monitor of each OS window, under ``display``, and ``silkie --debug-rendering`` logs it when a window moves to another monitor. Use :download:`monitor-identifiers.py <../../tools/monitor-identifiers.py>` to list connected monitor IDs on macOS or Linux for a ``monitor_info`` entry."
+msgstr "``kitten @ ls`` 的 ``display`` 字段显示 Silkie 掌握的各窗口显示器信息。窗口移到另一台显示器时，``silkie --debug-rendering`` 会记录这些信息。可用 :download:`monitor-identifiers.py <../../tools/monitor-identifiers.py>` 在 macOS 或 Linux 上列出已连接显示器的标识，以填写 ``monitor_info``。"
+
+#: configuration.rst:107
+msgid "What follows applies to the windows on that monitor only: a window dragged to an ordinary monitor looks and behaves as usual again once it has stayed there for a moment, and comes back when it returns."
+msgstr "这些设置仅作用于该显示器上的窗口。窗口移到普通显示器后，稍等片刻即可恢复常规显示；移回时会重新应用这些设置。"
+
+#: configuration.rst:111
+msgid "E-paper (``kind=eink``) and gray (``color=gray`` or ``mono``) are independent, as there is color e-paper:"
+msgstr "电子纸（``kind=eink``）和灰度（``color=gray`` 或 ``mono``）是独立的属性。电子纸也可以是彩色的。"
+
+#: configuration.rst:114
+msgid "On e-paper, which ghosts when it changes, the cursor and blinking text do not blink, there is no cursor trail, animated images stay on the frame they show, an indeterminate progress bar stands still, a keyboard scroll jumps rather than glides and the output is not dithered, since dither shows as grain that ghosts. Silkie submits at most ten frames per second for each e-paper window. Programs are told ``kind=eink`` through the :doc:`display-protocol`, so that they can avoid animation and frequent redraws themselves."
+msgstr "电子纸会在画面变化后留下残影，因此光标和闪烁文字保持静止，光标无拖尾，动态图像停在当前帧，不确定进度条停止移动，键盘滚动直接跳转，也不进行会产生颗粒残影的抖动。Silkie 对每个电子纸窗口最多每秒提交十帧。程序通过 :doc:`display-protocol` 获知 ``kind=eink``，可自行减少动画和频繁重绘。"
+
+#: configuration.rst:121
+msgid "E-paper and grayscale displays use a high-contrast text palette over the colors of themes, profiles, ``launch --color``, sessions and programs. For grayscale displays without e-paper mode, ``color_scheme dark`` selects white on black and other settings use black on white. A grayscale monitor reduces images to its own levels of gray."
+msgstr "电子纸和灰度显示器会对主题、配置档、``launch --color``、会话和程序的颜色应用高对比度文字配色。对于未启用电子纸模式的灰度显示器，``color_scheme dark`` 使用黑底白字，其他设置使用白底黑字。灰度显示器按面板本身的灰阶显示图像。"
+
+#: configuration.rst:127
+msgid "To treat every window as on e-paper whatever its monitor, add::"
+msgstr "若要让所有窗口都使用电子纸模式，请添加::"
+
+#: configuration.rst:131
+msgid "With it a display whose colors nothing declares, in Silkie's table, :opt:`monitor_info` or :opt:`display_info`, is taken to show gray, so a color e-paper monitor needs its colors declared, for example ``monitor_info \"<its model>\" kind=eink color=rgb`` or ``display_info color=rgb``."
+msgstr "在此模式下，若 Silkie 内置表、:opt:`monitor_info` 和 :opt:`display_info` 均未声明显示器的颜色，Silkie 会将其视为灰度显示器。彩色电子纸可通过 ``monitor_info \"<型号>\" kind=eink color=rgb`` 或 ``display_info color=rgb`` 声明颜色。"
+
+#: configuration.rst:136
+msgid "In **Settings → Appearance → Color scheme → E-ink color scheme**, choose light (default), dark, follow OS, or invert OS. The equivalent configuration option is :opt:`eink_color_scheme`. Follow and invert both use light when the OS does not report a preference. This choice applies to color and monochrome e-paper. Press ``ctrl+shift+f12`` to switch the color scheme for ordinary displays. Press ``ctrl+shift+alt+f12`` to toggle :opt:`eink_mode`. These shortcuts use ``kitty_mod`` (by default ``ctrl+shift``). The actions are also available from the command palette. To choose your own shortcuts::"
+msgstr "在 **Settings → Appearance → Color scheme → E-ink color scheme** 中选择浅色（默认）、深色、跟随系统或反转系统。对应的配置选项为 :opt:`eink_color_scheme`。系统未报告偏好时，跟随和反转均使用浅色。此设置适用于彩色和单色电子纸。按 ``ctrl+shift+f12`` 切换普通显示器的配色，按 ``ctrl+shift+alt+f12`` 切换 :opt:`eink_mode`。这些快捷键使用 ``kitty_mod``（默认为 ``ctrl+shift``），相同操作也可从命令面板调用。自定义快捷键的示例::"
+
+#: configuration.rst:149
+msgid "Use ``color_scheme light`` or ``color_scheme dark`` for a persistent color choice on ordinary displays. ``set_color_scheme auto`` returns to configured colors and automatic themes. Explicit light and dark choices take precedence over automatic themes and OS appearance changes. Reloading the configuration restores the saved choices."
+msgstr "使用 ``color_scheme light`` 或 ``color_scheme dark`` 为普通显示器固定配色。``set_color_scheme auto`` 恢复配置中的颜色和自动主题。显式选择浅色或深色优先于自动主题和系统外观变化。重新加载配置会恢复已保存的选择。"
+
+#: configuration.rst:289
+msgid "Find in terminal output"
+msgstr "查找终端输出"
+
+#: configuration.rst:291
+msgid "Choose **Edit → Find → Find…** to search the visible text and scrollback of the active pane. On macOS, press ``Cmd+F``. Use **Find Next** or press ``Enter`` in the search field to move toward older output. **Find Previous** or ``Shift+Enter`` moves toward newer output. **Use Selection for Find** searches for the selected text. Matches may cross soft wraps."
+msgstr "选择 **Edit → Find → Find…**，即可搜索当前窗格可见的文字和回滚历史。在 macOS 上也可按 ``Cmd+F``。用 **Find Next** 或在搜索框中按 ``Enter`` 查找更早的输出，用 **Find Previous** 或 ``Shift+Enter`` 查找较新的输出。**Use Selection for Find** 查找选中的文字。匹配项可以跨越自动换行处。"
+
+#: configuration.rst:297
+msgid "Set ``find_match_foreground`` and ``find_match_background`` for all matches, and ``find_current_foreground`` and ``find_current_background`` for the selected match."
+msgstr "用 ``find_match_foreground`` 和 ``find_match_background`` 设置普通匹配项的前景色和背景色，用 ``find_current_foreground`` 和 ``find_current_background`` 设置当前匹配项的颜色。"
+
+#: configuration.rst:302
+msgid "Compressed scrollback"
+msgstr "压缩回滚历史"
+
+#: configuration.rst:304
+msgid "Silkie keeps unlimited scrollback by default, compressed with zstd at level 9: :opt:`scrollback_lines` is :code:`unlimited` and :opt:`scrollback_compression` is :code:`9`. The two options are independent: a line limit, compression (:code:`none` or any zstd level, negative fast levels included) or both."
+msgstr "Silkie 默认使用 zstd 级别 9 保存不限行数的回滚历史，:opt:`scrollback_lines` 为 :code:`unlimited`，:opt:`scrollback_compression` 为 :code:`9`。可独立指定行数上限和压缩级别。压缩级别支持 :code:`none` 和 zstd 的各级别，包括用于快速压缩的负数级别。"
+
+#: configuration.rst:311
+msgid "The newest 2048 lines stay uncompressed. Older lines go, 128 at a time, to a background thread that encodes them compactly and compresses them, so output does not wait for compression: :code:`benchmark.py` measured the same throughput as uncompressed scrollback. 1.5 million lines of colored log output take about 49 MB instead of 8.4 GB."
+msgstr "最新的 2048 行保持未压缩。更早的行每 128 行交给后台线程紧凑编码并压缩，输出无需等待压缩。以 :code:`benchmark.py` 测试，吞吐量与未压缩时相同。150 万行彩色日志占用约 49 MB，未压缩时则为 8.4 GB。"
+
+#: configuration.rst:317
+msgid "The settings can differ per window and per tab:"
+msgstr "这些设置可因窗口和标签页而异。"
+
+#: configuration.rst:319
+msgid "a profile can set :code:`scrollback_lines` and :code:`scrollback_compression`;"
+msgstr "配置档可设置 :code:`scrollback_lines` 和 :code:`scrollback_compression`。"
+
+#: configuration.rst:320
+msgid ":code:`launch --scrollback-lines N --scrollback-compression L` (also on a :code:`launch` line of a session file) sets them for the new window, and windows opened later in its tab get the same;"
+msgstr ":code:`launch --scrollback-lines N --scrollback-compression L`（也可用于会话文件中的 :code:`launch` 行）为新窗口设置这些参数。同一标签页中之后创建的窗口继承这些设置。"
+
+#: configuration.rst:323
+msgid ":code:`kitten @ set-scrollback-compression L [--lines N] [--recompress]` changes them for the matched windows, or with :code:`--match-tab` for tabs, including windows opened in them later. :code:`--recompress` also recompresses what is already compressed, in the background."
+msgstr ":code:`kitten @ set-scrollback-compression L [--lines N] [--recompress]` 修改匹配窗口的设置。用 :code:`--match-tab` 可修改匹配标签页及其中之后创建的窗口。:code:`--recompress` 还会在后台重新压缩已有的压缩历史。"
+
+#: configuration.rst:328
+msgid "A new level applies to lines compressed from then on. With unlimited scrollback the scrollback pager history (:opt:`scrollback_pager_history_size`) receives nothing, as no line ever leaves the scrollback."
+msgstr "新的级别适用于之后开始压缩的行。回滚历史没有行数上限时，没有行被移出，因此分页器历史（:opt:`scrollback_pager_history_size`）不会收到这些行。"
+
+#: configuration.rst:334
+msgid "Set the line limit for new panes. The default is ``unlimited``."
+msgstr "设置新窗格的回滚行数上限。默认为 ``unlimited``。"
+
+#: configuration.rst:338
+msgid "Set the zstd level for new panes. The default is ``9``. Use ``none`` to keep every line uncompressed."
+msgstr "设置新窗格的 zstd 级别。默认为 ``9``。用 ``none`` 可保持所有行未压缩。"
+
+#: docs/silkie/configuration.rst:52
+msgid "Function keys on macOS"
+msgstr "macOS 功能键"
+
+#: docs/silkie/configuration.rst:54
+msgid "Plain F11 sends ``ESC [ 23 ~`` to a terminal program using legacy key reporting. Use ``kitten show-key`` to see the received event. A shell prompt may have no visible action bound to it. If macOS reserves F11 for Show Desktop, either change that shortcut in **System Settings → Keyboard → Keyboard Shortcuts → Mission Control**, or start Silkie with ``--grab-keyboard`` to request system shortcuts while it is frontmost. macOS may require Accessibility permission for the latter. On media-first keyboards, use Fn-F11 for the function key."
+msgstr "使用传统按键报告时，单按 F11 会向终端程序发送 ``ESC [ 23 ~``。使用 ``kitten show-key`` 查看接收到的事件。shell 提示符可能没有为此键绑定可见操作。如果 macOS 将 F11 保留给“显示桌面”，可在 **系统设置 → 键盘 → 键盘快捷键 → 调度中心** 中更改快捷键，或以 ``--grab-keyboard`` 启动 Silkie，请求在前台接收系统快捷键。macOS 可能要求授予辅助功能权限。如果键盘默认使用媒体键，请按 Fn-F11 输入功能键。"
+
+msgid "Magic Keyboard with Numeric Keypad"
+msgstr "带数字小键盘的妙控键盘"
+
+msgid "Use ``f13`` through ``f19`` for the extra function keys. macOS may reserve some function keys for system shortcuts, such as display brightness."
+msgstr "额外的功能键使用 ``f13`` 到 ``f19``。macOS 可能将部分功能键保留给系统快捷键，例如调节显示器亮度。"
+
+msgid "Use ``0`` through ``9`` for the number row, and ``kp_0`` through ``kp_9`` for the keypad."
+msgstr "主键盘数字行使用 ``0`` 到 ``9``，数字小键盘使用 ``kp_0`` 到 ``kp_9``。"
+
+msgid "Use ``kp_decimal``, ``kp_divide``, ``kp_multiply``, ``kp_subtract``, ``kp_add``, ``kp_equal``, and ``kp_enter`` for the keypad operators and Enter. For Clear, use ``kp_clear`` or ``num_lock``."
+msgstr "数字小键盘的运算符和回车键使用 ``kp_decimal``、``kp_divide``、``kp_multiply``、``kp_subtract``、``kp_add``、``kp_equal`` 和 ``kp_enter``。清除键使用 ``kp_clear`` 或 ``num_lock``。"
+
+msgid "Use ``backspace`` for the Delete key above Return and ``delete`` for the forward Delete key in the navigation cluster."
+msgstr "回车键上方的 Delete 键使用 ``backspace``，导航键区的向前删除键使用 ``delete``。"
+
+msgid "For example, these three keys can open different panes or tabs::"
+msgstr "例如，可以用下面三个键打开不同方向的窗格或新的标签页::"
+
+msgid "Use ``kitten show-key -m kitty`` to inspect the keys as a terminal application receives them. Run it with keys that have no active Silkie mapping, since mapped keys trigger their actions before reaching the program."
+msgstr "运行 ``kitten show-key -m kitty`` 可以查看终端应用程序收到的按键。请用当前在 Silkie 中没有绑定的键测试，因为已绑定的按键会优先触发相应操作。"
+
+#: docs/silkie/configuration.rst:632
+msgid "Default: ``right down``."
+msgstr "默认值：``right down``。"
+
+#: docs/silkie/configuration.rst:634
+msgid "The directions of character advance and line advance, respectively. Use two perpendicular directions from right, left, down and up. For traditional vertical Chinese use ``down left``. Applications can override this per pane using Silkie's writing direction protocol."
+msgstr "依次设置字符前进和换行的方向。从 right、left、down 和 up 中选择相互垂直的两个方向。传统中文竖排使用 ``down left``。应用程序可通过 Silkie 书写方向协议逐窗格覆盖此设置。"
