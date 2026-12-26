@@ -1,0 +1,8 @@
+sphinx
+furo
+jieba
+sphinx-copybutton
+sphinxext-opengraph
+sphinx-design
+sphinx-autobuild
+matplotlib
